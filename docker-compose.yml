@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: abc.123
+      POSTGRES_DB: appDB
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  web:
+    build: .
+    ports:
+      - "9000:9000"
+    environment:
+      DB_HOST: db
+      DB_USER: admin
+      DB_PASSWORD: abc.123
+      DB_NAME: appDB
+    depends_on:
+      - db
+volumes:
+  postgres_data:
